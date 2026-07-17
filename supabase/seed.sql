@@ -1,0 +1,36 @@
+-- Sprout: curated species seed data (v1)
+-- Run after schema.sql. common_name, scientific_name, base_interval_days,
+-- light_preference, drought_tolerance (1-5), preferred_humidity (1-5), mascot_asset_id
+
+insert into species (common_name, scientific_name, base_interval_days, light_preference, drought_tolerance, preferred_humidity, mascot_asset_id) values
+  ('Pothos', 'Epipremnum aureum', 7, 'medium', 4, 3, 'pothos'),
+  ('Snake Plant', 'Dracaena trifasciata', 14, 'low', 5, 2, 'snake-plant'),
+  ('Succulent (assorted)', 'Echeveria spp.', 14, 'bright', 5, 1, 'succulent'),
+  ('Monstera Deliciosa', 'Monstera deliciosa', 7, 'medium', 3, 4, 'monstera'),
+  ('Fiddle Leaf Fig', 'Ficus lyrata', 7, 'bright', 2, 3, 'fiddle-leaf-fig'),
+  ('ZZ Plant', 'Zamioculcas zamiifolia', 14, 'low', 5, 2, 'zz-plant'),
+  ('Peace Lily', 'Spathiphyllum spp.', 5, 'medium', 2, 4, 'peace-lily'),
+  ('Spider Plant', 'Chlorophytum comosum', 7, 'medium', 4, 2, 'spider-plant'),
+  ('Aloe Vera', 'Aloe vera', 14, 'bright', 5, 1, 'aloe-vera'),
+  ('Boston Fern', 'Nephrolepis exaltata', 3, 'medium', 1, 5, 'boston-fern'),
+  ('Rubber Plant', 'Ficus elastica', 7, 'medium', 3, 3, 'rubber-plant'),
+  ('Philodendron', 'Philodendron hederaceum', 7, 'medium', 3, 4, 'philodendron'),
+  ('Cast Iron Plant', 'Aspidistra elatior', 14, 'low', 5, 2, 'cast-iron-plant'),
+  ('English Ivy', 'Hedera helix', 6, 'medium', 3, 3, 'english-ivy'),
+  ('Jade Plant', 'Crassula ovata', 14, 'bright', 5, 1, 'jade-plant'),
+  ('Calathea', 'Calathea spp.', 5, 'medium', 1, 5, 'calathea'),
+  ('Chinese Money Plant', 'Pilea peperomioides', 7, 'bright', 3, 3, 'chinese-money-plant'),
+  ('String of Pearls', 'Curio rowleyanus', 12, 'bright', 5, 1, 'string-of-pearls'),
+  ('Bird of Paradise', 'Strelitzia nicolai', 6, 'bright', 2, 3, 'bird-of-paradise'),
+  ('Orchid (Phalaenopsis)', 'Phalaenopsis spp.', 7, 'medium', 3, 4, 'orchid'),
+  ('Basil', 'Ocimum basilicum', 2, 'bright', 1, 3, 'basil'),
+  ('Lavender', 'Lavandula spp.', 7, 'direct', 5, 1, 'lavender'),
+  ('Bamboo Palm', 'Chamaedorea seifrizii', 6, 'medium', 2, 4, 'bamboo-palm'),
+  ('Christmas Cactus', 'Schlumbergera spp.', 10, 'medium', 4, 2, 'christmas-cactus'),
+  ('Prayer Plant', 'Maranta leuconeura', 5, 'medium', 1, 5, 'prayer-plant'),
+  ('Dracaena (Corn Plant)', 'Dracaena fragrans', 10, 'medium', 3, 2, 'dracaena'),
+  ('Anthurium', 'Anthurium andraeanum', 6, 'medium', 2, 4, 'anthurium'),
+  ('African Violet', 'Streptocarpus sect. Saintpaulia', 5, 'medium', 2, 3, 'african-violet'),
+  ('Air Plant (Tillandsia)', 'Tillandsia spp.', 7, 'bright', 4, 3, 'air-plant'),
+  ('Croton', 'Codiaeum variegatum', 5, 'bright', 2, 3, 'croton')
+on conflict do nothing;

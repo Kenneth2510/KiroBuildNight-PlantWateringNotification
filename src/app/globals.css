@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fffaf3;
+  --foreground: #3f352c;
+
+  /* Sprout "cutesy" pastel palette (preserved brand colors) */
+  --color-mint: #bdeecb;
+  --color-mint-dark: #7fd7a0;
+  --color-mint-deep: #2f9e63;
+  --color-blush: #ffd6e0;
+  --color-blush-dark: #ff9fb6;
+  --color-rose-text: #c23566;
+  --color-cream: #fff6e9;
+  --color-lavender: #e3d9f9;
+  --color-lavender-dark: #c4aef2;
+  --color-lavender-deep: #7d5fc7;
+  --color-sun: #ffe29a;
+  --color-sun-deep: #b8830f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-mint: var(--color-mint);
+  --color-mint-dark: var(--color-mint-dark);
+  --color-mint-deep: var(--color-mint-deep);
+  --color-blush: var(--color-blush);
+  --color-blush-dark: var(--color-blush-dark);
+  --color-rose-text: var(--color-rose-text);
+  --color-cream: var(--color-cream);
+  --color-lavender: var(--color-lavender);
+  --color-lavender-dark: var(--color-lavender-dark);
+  --color-lavender-deep: var(--color-lavender-deep);
+  --color-sun: var(--color-sun);
+  --color-sun-deep: var(--color-sun-deep);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: color-mix(in srgb, var(--color-lavender-dark) 40%, transparent);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--color-mint-dark);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-mint-deep);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Fixed grain overlay -- cheap texture without repainting scrolling content */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.animate-wiggle {
+  animation: wiggle 0.4s ease-in-out;
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.animate-pop {
+  animation: pop 0.3s ease-out;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-wiggle,
+  .animate-pop {
+    animation: none !important;
+  }
 }
